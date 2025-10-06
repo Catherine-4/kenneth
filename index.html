@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ======= Portfolio Section ======= -->
+<section class="portfolio" id="portfolio">
+    <h2>My <span>Portfolio</span></h2>
+
+    <!-- Filter Buttons -->
+    <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Websites</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="app">Apps</button>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="portfolio-grid">
+        <div class="portfolio-item web">
+            <img src="back1.jpg" alt="Project 1">
+            <div class="portfolio-info">
+                <h3>Website Project</h3>
+                <p>Responsive business website.</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item design">
+            <img src="back1.jpg" alt="Project 2">
+            <div class="portfolio-info">
+                <h3>UI Design</h3>
+                <p>Modern app interface.</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item app">
+            <img src="back1.jpg" alt="Project 3">
+            <div class="portfolio-info">
+                <h3>Mobile App</h3>
+                <p>Food delivery app design.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Portfolio Filter
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const portfolioItems = document.querySelectorAll(".portfolio-item");
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            // Remove active class from all
+            filterButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const filter = btn.getAttribute("data-filter");
+
+            portfolioItems.forEach(item => {
+                if (filter === "all" || item.classList.contains(filter)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
